@@ -50,9 +50,7 @@ RUN set -x && \
   # Install required R packages (--error: fail the build if a package fails to install; --skipmissing: suggested packages no longer on CRAN, e.g. RPresto, are skipped)
   install2.r --error -r https://www.rforge.net/ Rserve unixtools && \
   install2.r --error --skipmissing -r $ROCK_REPOS -d TRUE opalr BiocManager devtools tidyverse knitr rmarkdown labelled haven sqldf tinytex moments && \
-  install2.r --error --skipmissing -l /var/lib/ruck/R/library -r $ROCK_REPOS -d TRUE resourcer s3.resourcer odbc.resourcer dsBase dsTidyverse && \
-  # fhir.resourcer is not on CRAN: from the OBiBa R-universe, its dependencies from CRAN
-  install2.r --error -l /var/lib/ruck/R/library -r https://obiba.r-universe.dev -r $ROCK_REPOS fhir.resourcer && \
+  install2.r --error --skipmissing -l /var/lib/ruck/R/library -r $ROCK_REPOS -d TRUE resourcer s3.resourcer odbc.resourcer fhir.resourcer dsBase dsTidyverse && \
   install2.r --error -r $ROCK_REPOS arrow && \
   # Binary packages do not check their system libraries at install time: load them
   Rscript -e ".libPaths(c('/var/lib/ruck/R/library', .libPaths())); for (p in c('opalr', 'devtools', 'tidyverse', 'rmarkdown', 'labelled', 'haven', 'sqldf', 'moments', 'resourcer', 's3.resourcer', 'odbc.resourcer', 'fhir.resourcer', 'dsBase', 'dsTidyverse', 'arrow', 'unixtools')) library(p, character.only = TRUE)" && \
