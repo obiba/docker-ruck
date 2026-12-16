@@ -26,7 +26,6 @@ make stop tag=test
 | `ROCK_ID`, `ROCK_CLUSTER`, `ROCK_TAGS` | node id, cluster name and tags | `rserver`, `default`, none |
 | `ROCK_SERVER` | public address, for self-registration | none |
 | `ROCK_OPAL_SERVER`, `ROCK_OPAL_TOKEN` | Opal to register with | none |
-| `ROCK_CONSUL_SERVER`, `ROCK_CONSUL_TOKEN` | Consul to register with | none |
 | `ROCK_REPOS` | R package repositories (comma-separated) | Posit Package Manager |
 
 The configuration is written to `/srv/conf` at the first start; edit it there afterwards.
