@@ -30,7 +30,7 @@ ENV ROCK_REPOS=https://p3m.dev/cran/__linux__/resolute/latest
 WORKDIR /tmp
 
 # Install Ruck Server: the executable and its default config files, overridden by conf/
-COPY --from=build /src/rust/app/target/release/rock /usr/share/ruck/bin/rock
+COPY --from=build /src/rust/app/target/release/ruck /usr/share/ruck/bin/ruck
 COPY --from=build /src/packaging/conf /usr/share/ruck/conf
 
 COPY bin /opt/obiba/bin
@@ -38,11 +38,11 @@ COPY conf /usr/share/ruck/conf
 COPY scripts/install.mssql.bash .
 
 RUN set -x && \
-  groupadd --system --gid 10041 rock && \
-  useradd --system --home /var/lib/rock --no-create-home --uid 10041 --gid rock rock && \
+  groupadd --system --gid 10041 ruck && \
+  useradd --system --home /var/lib/ruck --no-create-home --uid 10041 --gid ruck ruck && \
   chmod +x -R /opt/obiba/bin && \
-  chown -R rock /opt/obiba && \
-  mkdir -p /var/lib/rock/R/library && \
+  chown -R ruck /opt/obiba && \
+  mkdir -p /var/lib/ruck/R/library && \
   # Additional system dependencies
   apt-get update && \
   DEBIAN_FRONTEND=noninteractive apt-get upgrade -y && \
@@ -54,12 +54,12 @@ RUN set -x && \
   # Install required R packages (--error: fail the build if a package fails to install; --skipmissing: suggested packages no longer on CRAN, e.g. RPresto, are skipped)
   install2.r --error -r https://www.rforge.net/ Rserve unixtools && \
   install2.r --error --skipmissing -r $ROCK_REPOS -d TRUE opalr BiocManager devtools tidyverse knitr rmarkdown labelled haven sqldf tinytex moments && \
-  install2.r --error --skipmissing -l /var/lib/rock/R/library -r $ROCK_REPOS -d TRUE resourcer s3.resourcer odbc.resourcer dsBase dsTidyverse && \
+  install2.r --error --skipmissing -l /var/lib/ruck/R/library -r $ROCK_REPOS -d TRUE resourcer s3.resourcer odbc.resourcer dsBase dsTidyverse && \
   install2.r --error -r $ROCK_REPOS arrow && \
   # Binary packages do not check their system libraries at install time: load them
-  Rscript -e ".libPaths(c('/var/lib/rock/R/library', .libPaths())); for (p in c('opalr', 'devtools', 'tidyverse', 'rmarkdown', 'labelled', 'haven', 'sqldf', 'moments', 'resourcer', 's3.resourcer', 'odbc.resourcer', 'dsBase', 'dsTidyverse', 'arrow', 'unixtools')) library(p, character.only = TRUE)" && \
-  chown -R rock:rock /var/lib/rock && \
-  chown -R rock:rock $ROCK_HOME
+  Rscript -e ".libPaths(c('/var/lib/ruck/R/library', .libPaths())); for (p in c('opalr', 'devtools', 'tidyverse', 'rmarkdown', 'labelled', 'haven', 'sqldf', 'moments', 'resourcer', 's3.resourcer', 'odbc.resourcer', 'dsBase', 'dsTidyverse', 'arrow', 'unixtools')) library(p, character.only = TRUE)" && \
+  chown -R ruck:ruck /var/lib/ruck && \
+  chown -R ruck:ruck $ROCK_HOME
 
 WORKDIR $ROCK_HOME
 VOLUME $ROCK_HOME

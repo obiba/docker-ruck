@@ -11,11 +11,11 @@ if [ "$1" = 'app' ]; then
       cp -r /usr/share/ruck/conf/* $ROCK_HOME/conf
     fi
 
-    # Started as root: own the volume for the rock user and drop to it; otherwise run as the current user
+    # Started as root: own the volume for the ruck user and drop to it; otherwise run as the current user
     if [ "$(id -u)" = 0 ]
     then
-      chown -R rock "$ROCK_HOME"
-      RUN_AS="gosu rock"
+      chown -R ruck "$ROCK_HOME"
+      RUN_AS="gosu ruck"
     fi
 
     # First-run marker lives on the volume, next to the configuration it produced

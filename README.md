@@ -4,7 +4,7 @@ Docker image of [Ruck](https://github.com/obiba/ruck), the R server controller w
 
 The image is based on `rocker/r-ver`, with the R packages used by [Opal](https://www.obiba.org/pages/products/opal/) and [DataSHIELD](https://www.datashield.org/), and builds Ruck from its sources (`RUCK_REF`: a branch, tag or commit of obiba/ruck).
 
-It is a drop-in replacement for `obiba/rock`: same port (8085), same `/srv` volume, same environment variables.
+It is a separate service from `obiba/rock`, configured the same way: port 8085, the `/srv` volume and the `ROCK_*` environment variables below; it runs as the `ruck` user.
 
 ## Build and test
 

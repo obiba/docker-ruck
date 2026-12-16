@@ -2,4 +2,4 @@
 
 # Start ruck
 echo "Starting ruck..."
-exec /usr/share/ruck/bin/rock
+exec /usr/share/ruck/bin/ruck
