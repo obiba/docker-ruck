@@ -7,21 +7,15 @@
 
 ARG R_VERSION=4.6.2
 
-# Ruck server, built from its sources (git branch, tag or commit)
-FROM rust:1 AS build
-
-ARG RUCK_REF=master
-
-ADD https://github.com/obiba/ruck.git#${RUCK_REF} /src
-RUN cargo build --release --locked --manifest-path /src/Cargo.toml -p ruck
-
 FROM rocker/r-ver:${R_VERSION} AS server
 
 LABEL OBiBa=<dev@obiba.org>
 
-ARG RUCK_REF=master
+# Ruck release (https://github.com/obiba/ruck/releases): its deb package for the image's architecture (amd64 or arm64)
+ARG RUCK_VERSION=0.1.1
+ARG TARGETARCH
 
-ENV RUCK_REF=${RUCK_REF}
+ENV RUCK_VERSION=${RUCK_VERSION}
 # Ruck reads its configuration from $ROCK_HOME/conf, as Rock does
 ENV ROCK_HOME=/srv
 # Posit Package Manager serves prebuilt R packages for Ubuntu 26.04 (resolute), matching the rocker/r-ver base
@@ -29,9 +23,11 @@ ENV ROCK_REPOS=https://p3m.dev/cran/__linux__/resolute/latest
 
 WORKDIR /tmp
 
-# Install Ruck Server: the executable and its default config files, overridden by conf/
-COPY --from=build /src/target/release/ruck /usr/share/ruck/bin/ruck
-COPY --from=build /src/packaging/conf /usr/share/ruck/conf
+# Install Ruck Server: the executable and its default config files from the deb, overridden by conf/
+ADD https://github.com/obiba/ruck/releases/download/${RUCK_VERSION}/ruck_${RUCK_VERSION}_${TARGETARCH}.deb ruck.deb
+RUN dpkg-deb -x ruck.deb ruck && \
+  mv ruck/usr/share/ruck-${RUCK_VERSION} /usr/share/ruck && \
+  rm -rf ruck ruck.deb
 
 COPY bin /opt/obiba/bin
 COPY conf /usr/share/ruck/conf

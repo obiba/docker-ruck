@@ -5,14 +5,14 @@
 tag=snapshot
 no_cache=true
 r_version=4.6.2
-ruck_ref=master
+ruck_version=0.1.1
 port=8085
 user=administrator
 password=password
 
 # Build Docker image
 build:
-	docker build --pull --no-cache=$(no_cache) --build-arg R_VERSION=$(r_version) --build-arg RUCK_REF=$(ruck_ref) -t="obiba/ruck:$(tag)" . --progress=plain
+	docker build --pull --no-cache=$(no_cache) --build-arg R_VERSION=$(r_version) --build-arg RUCK_VERSION=$(ruck_version) -t="obiba/ruck:$(tag)" . --progress=plain
 
 push:
 	docker image push obiba/ruck:$(tag)
