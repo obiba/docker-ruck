@@ -13,7 +13,7 @@ FROM rust:1 AS build
 ARG RUCK_REF=master
 
 ADD https://github.com/obiba/ruck.git#${RUCK_REF} /src
-RUN cargo build --release --locked --manifest-path /src/rust/app/Cargo.toml
+RUN cargo build --release --locked --manifest-path /src/Cargo.toml -p ruck
 
 FROM rocker/r-ver:${R_VERSION} AS server
 
@@ -30,7 +30,7 @@ ENV ROCK_REPOS=https://p3m.dev/cran/__linux__/resolute/latest
 WORKDIR /tmp
 
 # Install Ruck Server: the executable and its default config files, overridden by conf/
-COPY --from=build /src/rust/app/target/release/ruck /usr/share/ruck/bin/ruck
+COPY --from=build /src/target/release/ruck /usr/share/ruck/bin/ruck
 COPY --from=build /src/packaging/conf /usr/share/ruck/conf
 
 COPY bin /opt/obiba/bin
